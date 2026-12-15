@@ -9,7 +9,7 @@
 <meta name="description" content="Shubha Bibaha: Sritam & Sonali's Bahaghara. Friday night, 5 March 2027, Kalyan Mandap, Baragaon, Ganjam.">
 <!-- Link preview shown when the link is pasted into WhatsApp, Instagram, iMessage, etc. Edit the text to match your details. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="ଶୁଭ ବିବାହ · Sritam & Sonali">
+<meta property="og:title" content="Shubha Bibaha · Sritam & Sonali">
 <meta property="og:description" content="Our Bahaghara, Friday night, 5 March 2027 · Kalyan Mandap, Baragaon, Ganjam. Tap to open your invitation.">
 <!-- Add a photo for the preview card (about 1200x630), using the full address of your site:
 <meta property="og:image" content="https://your-site.netlify.app/preview.jpg"> -->
@@ -678,6 +678,11 @@ fieldset{margin:0;padding:0;border:0}
 }
 @keyframes reveal{from{opacity:0;translate:0 36px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
 
+/* ---------- English mode: the blessing, title and night heading use the English faces ---------- */
+html:not([data-lang="or"]) .blessing{font-family:var(--f-display);font-weight:var(--w-display);letter-spacing:.03em}
+html:not([data-lang="or"]) .odia-title,html:not([data-lang="or"]) .night-odia{font-family:var(--f-display);font-weight:var(--w-display)}
+html[data-lang="or"] .only-en,html:not([data-lang="or"]) .only-or{display:none!important}
+
 /* ---------- Odia mode: larger small text, taller lines ---------- */
 html[data-lang="or"] body{line-height:1.8}
 html[data-lang="or"] .names,html[data-lang="or"] .cover-names,html[data-lang="or"] .invitation .who{--names-scale:.8;font-style:normal;font-weight:600;line-height:1.5}
@@ -763,8 +768,8 @@ html[data-lang="or"] .night-sub,html[data-lang="or"] .night-venue,html[data-lang
   <img class="corner-flowers cf-br" alt="" hidden>
   <div class="cover-card">
     <span class="jagannath" data-jagannath></span>
-    <p class="blessing" lang="or" data-text="blessing"></p>
-    <p class="odia-title" lang="or" data-text="odiaTitle"></p>
+    <p class="blessing" data-text="blessing"></p>
+    <p class="odia-title" data-text="odiaTitle"></p>
     <p class="cover-dear"><span data-i18n="dear"></span> <span class="guest" id="guestName"></span>,</p>
     <p class="cover-kicker" data-i18n="kicker"></p>
     <h2 class="cover-names" id="coverTitle"></h2>
@@ -785,8 +790,8 @@ html[data-lang="or"] .night-sub,html[data-lang="or"] .night-venue,html[data-lang
     <svg class="mandala mandala-src" id="mandala" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
     <svg class="toran" aria-hidden="true"><rect width="100%" height="80" fill="url(#toranUnit)"/></svg>
     <span class="jagannath" data-jagannath></span>
-    <p class="blessing" lang="or" data-text="blessing"></p>
-    <p class="odia-title" lang="or" data-text="odiaTitle"></p>
+    <p class="blessing" data-text="blessing"></p>
+    <p class="odia-title" data-text="odiaTitle"></p>
     <p class="eyebrow" data-text="tagline"></p>
     <h1 class="names" id="names"></h1>
     <div class="datebox" id="datebox"></div>
@@ -824,7 +829,7 @@ html[data-lang="or"] .night-sub,html[data-lang="or"] .night-venue,html[data-lang
     <svg class="kumbha edge-top" aria-hidden="true"><rect width="100%" height="16" fill="url(#kumbhaBlush)"/></svg>
     <div class="sky" aria-hidden="true"><canvas class="fireworks" id="fireworks"></canvas><span class="moon"></span></div>
     <p class="night-eyebrow" data-i18n="nightEyebrow"></p>
-    <h2 class="night-odia" id="nightTitle" lang="or"></h2>
+    <h2 class="night-odia" id="nightTitle"></h2>
     <p class="night-sub" id="nightSub"></p>
     <p class="chip" id="nightChip"></p>
     <p class="night-when" id="nightWhen"></p>
@@ -984,11 +989,11 @@ html[data-lang="or"] .night-sub,html[data-lang="or"] .night-venue,html[data-lang
       <button type="button" role="radio" data-set-lang="or" lang="or">ଓଡ଼ିଆ</button>
     </div>
   </div>
-  <div>
+  <div id="enFontBox">
     <p class="panel-label" data-i18n="enFont"></p>
     <div class="font-grid" id="enFonts"></div>
   </div>
-  <div>
+  <div id="orFontBox">
     <p class="panel-label" data-i18n="orFont"></p>
     <div class="font-grid" id="orFonts"></div>
   </div>
@@ -996,7 +1001,7 @@ html[data-lang="or"] .night-sub,html[data-lang="or"] .night-venue,html[data-lang
 
 <div class="dock" id="dock" hidden>
   <button class="dock-btn style" id="styleBtn" type="button" aria-expanded="false" aria-controls="stylePanel" data-i18n-label="panelTitle">
-    <span lang="en">Aa</span><span class="odia" lang="or">ଅ</span>
+    <span class="only-en" lang="en">Aa</span><span class="odia only-or" lang="or">ଅ</span>
   </button>
   <a class="dock-btn" id="rsvpPill" href="#rsvp" data-i18n="rsvp"></a>
   <button class="dock-btn music" id="musicBtn" type="button" aria-pressed="false">
@@ -1031,9 +1036,9 @@ const WEDDING = {
   style: { language: "en", english: "classic", odia: "serif" },   // english: classic | royal | elegant | calligraphy · odia: serif | rounded | modern | sans
 
   jagannath: { show: true, src: "" },          // Lord Jagannath above the blessing; src: your own image file instead, e.g. "jagannath.png"
-  blessing: "॥ ଜଗନ୍ନାଥ ସ୍ୱାମୀ ନୟନପଥଗାମୀ ଭବତୁ ମେ ॥",       // set to "" to hide
-  odiaTitle: "ଶୁଭ ବିବାହ",
-  tagline: { en: "Shubha Bibaha · An Odia wedding", or: "ଦୁଇ ପରିବାରର ଆଶୀର୍ବାଦ ସହ" },
+  blessing: { en: "|| Jagannatha Swami Nayana Patha Gami Bhavatu Me ||", or: "॥ ଜଗନ୍ନାଥ ସ୍ୱାମୀ ନୟନପଥଗାମୀ ଭବତୁ ମେ ॥" },   // set both to "" to hide
+  odiaTitle: { en: "Shubha Bibaha", or: "ଶୁଭ ବିବାହ" },
+  tagline: { en: "With the blessings of both families", or: "ଦୁଇ ପରିବାରର ଆଶୀର୍ବାଦ ସହ" },
   city: { en: "Baragaon, Ganjam, Odisha", or: "ବଡ଼ଗାଁ, ଗଞ୍ଜାମ, ଓଡ଼ିଶା" },
   timezone: "+05:30",
   hashtag: "#SritamSonaliBahaghara",
@@ -1227,17 +1232,17 @@ const STR = {
     cardEyebrow: "ସାଙ୍ଗରେ ରଖନ୍ତୁ", cardTitle: "ଆପଣଙ୍କ ନିମନ୍ତ୍ରଣ କାର୍ଡ",
     cardText: "ଆପଣଙ୍କ ନାମ ସହ ଏକ କାର୍ଡ, ରଖିବା ପାଇଁ ବା ହ୍ୱାଟସଆପ ଷ୍ଟାଟସରେ ଦେବା ପାଇଁ।",
     cardFor: "କାର୍ଡରେ ନାମ", cardMake: "କାର୍ଡ ଅପଡେଟ କରନ୍ତୁ", cardMaking: "କାର୍ଡ ପ୍ରସ୍ତୁତ ହେଉଛି…", cardFailed: "ଏହି ବ୍ରାଉଜରରେ କାର୍ଡ ତିଆରି ହୋଇପାରିଲା ନାହିଁ।",
-    cardHint: "ଫୋନରେ କାର୍ଡଟିକୁ ଦବାଇ ଧରି ସେଭ୍ କରନ୍ତୁ। କମ୍ପ୍ୟୁଟରରେ ରାଇଟ୍-କ୍ଲିକ୍ କରି Save image ବାଛନ୍ତୁ।",
+    cardHint: "ଫୋନରେ କାର୍ଡଟିକୁ ଦବାଇ ଧରି ସେଭ୍ କରନ୍ତୁ। କମ୍ପ୍ୟୁଟରରେ ରାଇଟ୍-କ୍ଲିକ୍ କରି ଛବି ସେଭ୍ କରିବା ବିକଳ୍ପ ବାଛନ୍ତୁ।",
     cardDownload: "କାର୍ଡ ଡାଉନଲୋଡ୍ କରନ୍ତୁ", cardAlt: n => `${n}ଙ୍କ ପାଇଁ ନିମନ୍ତ୍ରଣ କାର୍ଡ`,
     rsvpTitle: "ଆପଣ ଆସୁଛନ୍ତି ତ?", fName: "ଆପଣଙ୍କ ନାମ", fNamePh: "ଯେପରି: ମହାନ୍ତି ପରିବାର",
     fAttend: "ଆପଣ ଆସିବେ କି?", yes: "ଖୁସିରେ ଆସିବୁ", no: "ଦୁଃଖିତ, ଆସିପାରିବୁ ନାହିଁ",
     fCount: "ଅତିଥି ସଂଖ୍ୟା (ଆପଣଙ୍କୁ ମିଶାଇ)", fewer: "ଜଣେ କମ୍", more: "ଜଣେ ଅଧିକ",
     fEvents: "କେଉଁ ଅନୁଷ୍ଠାନରେ ଯୋଗ ଦେବେ?", fFood: "ଖାଦ୍ୟ ପସନ୍ଦ", fNote: "ବର ଓ କନ୍ୟାଙ୍କ ପାଇଁ ଆଶୀର୍ବାଦ ବା ସନ୍ଦେଶ", optional: "(ଇଚ୍ଛାଧୀନ)",
     submit: "ମୋ ଉତ୍ତର ପ୍ରସ୍ତୁତ କରନ୍ତୁ", errName: "ଦୟାକରି ଆପଣଙ୍କ ନାମ ଲେଖନ୍ତୁ।", errEvents: "ଅତି କମରେ ଗୋଟିଏ ଅନୁଷ୍ଠାନ ବାଛନ୍ତୁ।",
-    resTitle: "ଆପଣଙ୍କ ଉତ୍ତର ପ୍ରସ୍ତୁତ", resText: "ହ୍ୱାଟସଆପ୍ ଖୋଲିବ ଏବଂ ଆପଣଙ୍କ ଉତ୍ତର ପୂର୍ବରୁ ଲେଖାହୋଇ ରହିବ। ଆମକୁ ପଠାଇବା ପାଇଁ ସେଠାରେ Send ଦବାନ୍ତୁ।",
+    resTitle: "ଆପଣଙ୍କ ଉତ୍ତର ପ୍ରସ୍ତୁତ", resText: "ହ୍ୱାଟସଆପ୍ ଖୋଲିବ ଏବଂ ଆପଣଙ୍କ ଉତ୍ତର ପୂର୍ବରୁ ଲେଖାହୋଇ ରହିବ। ଆମକୁ ପଠାଇବା ପାଇଁ ସେଠାରେ ପଠାଇବା ବଟନ୍ ଦବାନ୍ତୁ।",
     wa: "ହ୍ୱାଟସଆପରେ ପଠାନ୍ତୁ", copyMsg: "ସନ୍ଦେଶ କପି କରନ୍ତୁ", contacts: "କିଛି ଜାଣିବାକୁ ଅଛି? ଯୋଗାଯୋଗ କରନ୍ତୁ", copy: "କପି",
     shareNote: "ଆପଣଙ୍କ ଫଟୋ ଓ ଭିଡିଓ ଏହି ହ୍ୟାସଟ୍ୟାଗ ସହ ସେୟାର କରନ୍ତୁ", copyTag: "ହ୍ୟାସଟ୍ୟାଗ କପି କରନ୍ତୁ", withLove: "ସ୍ନେହ ଓ ଆଶୀର୍ବାଦ ସହ,",
-    copied: "କପି ହେଲା", selected: "ଲେଖାଟି ବଛାଯାଇଛି। କପି କରିବା ପାଇଁ ଆପଣଙ୍କ ଡିଭାଇସର Copy ବ୍ୟବହାର କରନ୍ତୁ।",
+    copied: "କପି ହେଲା", selected: "ଲେଖାଟି ବଛାଯାଇଛି। କପି କରିବା ପାଇଁ ଆପଣଙ୍କ ଡିଭାଇସର କପି ବିକଳ୍ପ ବ୍ୟବହାର କରନ୍ତୁ।",
     when: "କେବେ", where: "କେଉଁଠି", wear: "ପୋଷାକ", directions: "ରାସ୍ତା ଦେଖନ୍ତୁ", addCal: "କ୍ୟାଲେଣ୍ଡରରେ ଯୋଡ଼ନ୍ତୁ",
     panelTitle: "ଭାଷା ଓ ଫଣ୍ଟ", language: "ଭାଷା", enFont: "ଇଂରାଜୀ ଫଣ୍ଟ", orFont: "ଓଡ଼ିଆ ଫଣ୍ଟ", close: "ବନ୍ଦ କରନ୍ତୁ",
     playMusic: "ସଙ୍ଗୀତ ଚଲାନ୍ତୁ", pauseMusic: "ସଙ୍ଗୀତ ବନ୍ଦ କରନ୍ତୁ",
@@ -1521,7 +1526,7 @@ function render() {
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = S(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = S(el.dataset.i18nPh); });
   document.querySelectorAll("[data-i18n-label]").forEach(el => { el.setAttribute("aria-label", S(el.dataset.i18nLabel)); });
-  const bound = { blessing: W.blessing, odiaTitle: W.odiaTitle, tagline: tx(W.tagline), city: tx(W.city), hashtag: W.hashtag, families: tx(W.families), gift: tx(W.gift) };
+  const bound = { blessing: tx(W.blessing), odiaTitle: tx(W.odiaTitle), tagline: tx(W.tagline), city: tx(W.city), hashtag: W.hashtag, families: tx(W.families), gift: tx(W.gift) };
   document.querySelectorAll("[data-text]").forEach(el => {
     el.textContent = bound[el.dataset.text] || "";
     el.hidden = !el.textContent;
@@ -1553,8 +1558,8 @@ function render() {
     W.groomFirst);
 
   /* the wedding night */
-  $("#nightTitle").textContent = mainEv.name.or || tx(mainEv.name);
-  $("#nightSub").textContent = LANG === "or" ? S("nightSub") : `${mainEv.name.en} · ${S("nightSub")}`;
+  $("#nightTitle").textContent = tx(mainEv.name);
+  $("#nightSub").textContent = S("nightSub");
   $("#nightChip").textContent = chipText(mainEv);
   $("#nightWhen").textContent = `${day(mp)}, ${num(mp.d)} ${month(mp)} ${num(mp.y)} · ${timeLine(mainEv, mp, mq)}`;
   $("#nightVenue").textContent = tx(mainEv.venue);
@@ -1615,7 +1620,7 @@ function render() {
 
   $("#contactList").innerHTML = W.contacts.map(c => `
     <li><span><span class="c-name">${esc(tx(c.name))}</span><span class="c-role">${esc(tx(c.role))}</span></span>
-    <span class="c-phone"><span class="c-num">${esc(c.phone)}</span><button type="button" class="btn btn-sm" data-copy="${esc(c.phone)}">${S("copy")}</button></span></li>`).join("");
+    <span class="c-phone"><span class="c-num">${esc(num(c.phone))}</span><button type="button" class="btn btn-sm" data-copy="${esc(c.phone)}">${S("copy")}</button></span></li>`).join("");
   $(".contacts").hidden = !W.contacts.length;
 
   Music.label();
@@ -1639,11 +1644,13 @@ function renderPanel() {
       <span class="fo-name">${esc(tx(f.label))}</span></button>`).join("");
   $("#orFonts").innerHTML = Object.entries(OR_FONTS).map(([k, f]) =>
     `<button type="button" class="font-opt" data-or-font="${k}" aria-pressed="${k === OR}">
-      <span class="fo-sample" lang="or" style="font-family:'${f.family}',serif;font-weight:600">${esc(W.odiaTitle || "ଶୁଭ ବିବାହ")}</span>
+      <span class="fo-sample" lang="or" style="font-family:'${f.family}',serif;font-weight:600">${esc(W.odiaTitle.or || "ଶୁଭ ବିବାହ")}</span>
       <span class="fo-name">${esc(tx(f.label))}</span></button>`).join("");
   syncPanel();
 }
 function syncPanel() {
+  $("#enFontBox").hidden = LANG === "or";
+  $("#orFontBox").hidden = LANG !== "or";
   document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.setLang === LANG)));
   document.querySelectorAll("[data-en-font]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.enFont === EN)));
   document.querySelectorAll("[data-or-font]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.orFont === OR)));
@@ -2699,8 +2706,9 @@ const Card = (() => {
       // words
       const [A, B] = people(), mainEv = mainEvent(), mp = parts(mainEv.start), mq = parts(mainEv.end);
       const who = input.value.trim() || tx(W.defaultGuest);
-      line(g, W.blessing, 290, `400 30px ${odiaFam}`, C.violet, 600);
-      line(g, W.odiaTitle, 366, `600 62px ${odiaFam}`, C.plum, 700);
+      const odiaText = LANG === "or";
+      line(g, tx(W.blessing), 290, odiaText ? `400 30px ${odiaFam}` : `${e.dw} 30px ${displayFam}`, C.violet, 600);
+      line(g, tx(W.odiaTitle), 366, odiaText ? `600 62px ${odiaFam}` : `${e.dw} 62px ${displayFam}`, C.plum, 700);
       line(g, `${S("dear")} ${who},`, 442, `500 42px ${bodyFam}`, C.violet, 840);
       line(g, S("kicker"), 488, `400 31px ${bodyFam}`, C.muted, 860);
       const scale = LANG === "or" ? 0.8 : e.scale;
